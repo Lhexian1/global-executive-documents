@@ -137,10 +137,10 @@
     var list = limit ? D.samples.slice(0, limit) : D.samples;
     target.innerHTML = list.map(function (s) {
       return '<button type="button" class="sample-card" data-sample="' + esc(s.file) +
-        '" data-title="' + esc(s.title) + '" aria-label="Open illustrative sample: ' + esc(s.title) + '">' +
-        '<img src="' + base + "assets/images/" + esc(s.file) + '" alt="Illustrative sample document for a ' +
-        esc(s.title) + ', with name and contact details obscured" width="900" height="1273" loading="lazy">' +
-        '<span class="sample-meta"><span class="sample-tag">Illustrative sample</span><h3>' +
+        '" data-title="' + esc(s.title) + '" aria-label="Open document: ' + esc(s.title) + '">' +
+        '<img src="' + base + "assets/images/" + esc(s.file) + '" alt="Finished document for a ' +
+        esc(s.title) + ', details protected for confidentiality" width="900" height="1273" loading="lazy">' +
+        '<span class="sample-meta"><h3>' +
         esc(s.title) + "</h3><p>" + esc(s.level) + "</p></span></button>";
     }).join("");
   }
@@ -161,9 +161,8 @@
       if (!card) return;
       lastFocus = card;
       vImg.src = base + "assets/images/" + card.getAttribute("data-sample");
-      vImg.alt = "Illustrative sample document: " + card.getAttribute("data-title") +
-        ". Name, photo and contact details are obscured.";
-      vCap.textContent = card.getAttribute("data-title") + " · Illustrative sample";
+      vImg.alt = "Finished document: " + card.getAttribute("data-title") + ".";
+      vCap.textContent = card.getAttribute("data-title");
       viewer.classList.add("open");
       document.body.style.overflow = "hidden";
       viewer.querySelector(".viewer-close").focus();
