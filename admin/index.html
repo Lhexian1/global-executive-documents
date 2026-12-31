@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin | Global Executive Documents</title><meta name="description" content="Administrator sign in for Global Executive Documents."><meta name="robots" content="noindex, nofollow"><link rel="canonical" href="https://globalexecutivedocument.com/admin/">
+<meta property="og:title" content="Admin | Global Executive Documents"><meta property="og:description" content="Administrator sign in for Global Executive Documents.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://globalexecutivedocument.com/admin/">
+<meta property="og:image" content="https://globalexecutivedocument.com/assets/images/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Global Executive Documents","url":"https://globalexecutivedocument.com/","description":"Résumés, board papers, strategy plans and executive profiles, written from the ground up.","areaServed":"Worldwide"}</script>
+</head>
+<body data-base="../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="header-inner">
+<a class="logo" href="../" aria-label="Global Executive Documents, home"><svg width="46" height="46" viewBox="0 0 64 64" role="img" aria-label="GED monogram">
+<rect x="2" y="2" width="60" height="60" rx="6" fill="none" stroke="#B08D3F" stroke-width="2.5"/>
+<rect x="7" y="7" width="50" height="50" rx="4" fill="none" stroke="#D9BE7A" stroke-width="1"/>
+<text x="32" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="19" letter-spacing="1" fill="#FBF3DC">GED</text>
+<circle cx="12" cy="12" r="2.2" fill="#B08D3F"/><circle cx="52" cy="12" r="2.2" fill="#B08D3F"/>
+<circle cx="12" cy="52" r="2.2" fill="#B08D3F"/><circle cx="52" cy="52" r="2.2" fill="#B08D3F"/></svg>
+<span class="logo-text">Global Executive Documents<small>Written from the ground up</small></span></a>
+<button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+<nav class="main-nav" id="main-nav" aria-label="Main menu"><a href="../" aria-current="page">Home</a><a href="../services/">Services</a><a href="../achievements/">Achievements</a><a href="../about/">About &amp; Values</a><a href="../request/">Contact</a></nav>
+<a class="btn header-cta" href="../request/">Request a Service</a>
+</div></header>
+<main id="main">
+<section class="page-hero"><div class="wrap"><p class="eyebrow">Administration</p>
+<h1>Admin</h1><p class="prose">Sign in with an approved administrator account to manage requests and site content.</p>
+</div></section>
+<div class="admin-shell">
+<div class="admin-card hidden" id="admin-setup"><h2>Setup is not finished yet</h2>
+<p id="setup-detail">Firebase is not connected to this site yet, so there is no dashboard to show. Nothing here is a preview or demo.</p>
+<p>To finish setup:</p><ol>
+<li>Create the Firebase project and register a web app.</li>
+<li>Paste the web app config into <code>assets/js/firebase-config.js</code>.</li>
+<li>Enable Firestore, Authentication with email and password, and Storage.</li>
+<li>Deploy <code>firestore.rules</code> and <code>storage.rules</code>.</li>
+<li>Create the first admin user and add an <code>admins/{uid}</code> document.</li></ol>
+<p>Exact click by click steps are in the project README.</p></div>
+
+<div class="admin-card hidden" id="admin-login"><h2>Administrator sign in</h2>
+<form id="login-form">
+<div class="field"><label for="login-email">Email address</label>
+<input type="email" id="login-email" autocomplete="username" required></div>
+<div class="field"><label for="login-password">Password</label>
+<input type="password" id="login-password" autocomplete="current-password" required></div>
+<div class="form-status" id="login-status" role="status"></div>
+<button type="submit" class="btn">Sign in</button>
+<button type="button" class="btn btn-secondary" id="reset-password">Reset password</button>
+</form></div>
+
+<div class="admin-card hidden" id="admin-locked"><h2>This account is not an administrator</h2>
+<p>You are signed in, but this account is not on the approved admin list, so the dashboard stays locked. Ask the site owner to add your user ID to the <code>admins</code> collection in Firestore.</p>
+<button type="button" class="btn btn-secondary" id="locked-sign-out">Sign out</button></div>
+
+<div class="hidden" id="admin-dashboard">
+<div class="admin-toolbar"><h2 style="margin:0">Dashboard</h2>
+<span>Signed in as <strong id="admin-user"></strong></span>
+<button type="button" class="btn btn-secondary btn-small" id="sign-out">Sign out</button></div>
+<div class="tabs" role="tablist" aria-label="Admin sections">
+<button type="button" class="tab-btn" data-tab="inbox" aria-selected="true">Messages <span id="unread-count"></span></button>
+<button type="button" class="tab-btn" data-tab="content" aria-selected="false">Content</button>
+<button type="button" class="tab-btn" data-tab="settings" aria-selected="false">Settings</button></div>
+
+<div id="tab-inbox">
+<div class="admin-toolbar">
+<label>Search <input type="search" id="inbox-search" placeholder="Name, email, reference"></label>
+<label>Service <select id="inbox-service"></select></label>
+<label>Status <select id="inbox-status-filter"><option value="">All statuses</option>
+<option>New</option><option>In progress</option><option>Quoted</option>
+<option>Completed</option><option>Archived</option></select></label>
+<label>From date <input type="date" id="inbox-date"></label>
+<button type="button" class="btn btn-secondary btn-small" id="refresh-inbox">Refresh</button>
+<button type="button" class="btn btn-secondary btn-small" id="export-csv">Export CSV</button></div>
+<div class="form-status" id="inbox-status" role="status"></div>
+<table class="inbox-table"><thead><tr><th>Received</th><th>From</th><th>Service</th>
+<th>Reference</th><th>Status</th><th>Open</th></tr></thead>
+<tbody id="inbox-body"></tbody></table>
+<div class="message-detail hidden" id="message-detail"></div>
+</div>
+
+<div id="tab-content" class="hidden">
+<p class="prose">Edit services, award plaques, record counters, the timeline and testimonials here. Changes write to Firestore and appear on the public site automatically. Leave a section empty to keep it hidden. Never add an award, number or testimonial that is not real and permitted.</p>
+<div id="content-editors"></div></div>
+
+<div id="tab-settings" class="hidden">
+<h3>Contact details and hero images</h3>
+<div class="field"><label for="setting-email">Contact email</label>
+<input type="email" id="setting-email" placeholder="Shown on the site only when set"></div>
+<div class="field"><label for="setting-phone">Contact phone</label>
+<input type="tel" id="setting-phone" placeholder="Include country code"></div>
+<div class="field"><label for="setting-whatsapp">WhatsApp number</label>
+<input type="tel" id="setting-whatsapp" placeholder="Include country code"></div>
+<div class="field"><label for="setting-hero">Hero image URLs, one per line</label>
+<textarea id="setting-hero" rows="5" placeholder="Leave empty to keep the built in hero photographs"></textarea></div>
+<div class="form-status" id="settings-status" role="status"></div>
+<button type="button" class="btn" id="save-settings">Save settings</button>
+</div>
+</div></div></main>
+<footer class="site-footer"><div class="wrap"><div class="footer-grid">
+<div><h3>Global Executive Documents</h3>
+<p>Documents written from the ground up for every career level, from a first résumé to board papers and executive profiles.</p>
+<p class="hidden" data-contact-email>Email: <a href="#"> </a></p>
+<p class="hidden" data-contact-phone>Phone: <a href="#"> </a></p>
+<p class="hidden" data-contact-whatsapp>WhatsApp: <a href="#" target="_blank" rel="noopener"> </a></p></div>
+<div><h3>Menu</h3><ul class="footer-nav"><li><a href="../">Home</a></li><li><a href="../services/">Services</a></li><li><a href="../achievements/">Achievements</a></li><li><a href="../about/">About &amp; Values</a></li><li><a href="../request/">Contact</a></li></ul></div>
+<div><h3>Start here</h3><ul class="footer-nav">
+<li><a href="../services/">See all 20 services</a></li>
+<li><a href="../request/">Request a quote</a></li>
+<li><a href="../privacy/">Privacy Policy</a></li></ul></div>
+</div><div class="footer-bottom">
+<p><span class="copyright-symbol" id="copyright-symbol" role="button" tabindex="0" aria-label="Copyright">&copy;</span> <span id="year">2026</span> Global Executive Documents. All rights reserved.</p>
+<p><a href="../privacy/">Privacy Policy</a></p>
+</div></div></footer>
+<div class="viewer" id="sample-viewer" role="dialog" aria-modal="true" aria-label="Sample document viewer">
+<button type="button" class="viewer-close">Close</button>
+<figure><img src="" alt=""><figcaption></figcaption></figure></div>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/firebase-config.js"></script>
+<script src="../assets/js/firebase-client.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/admin.js"></script>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body></html>

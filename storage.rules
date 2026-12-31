@@ -1,0 +1,43 @@
+rules_version = '2';
+
+// Global Executive Documents Storage rules.
+// Public visitors may only CREATE an allowed upload under
+// submissions/{submissionId}/{file}. They can never read or list uploads.
+// Only approved admins (checked against Firestore) can read or delete files.
+// Note: Cloud Storage for Firebase requires the Blaze plan.
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isAdmin() {
+      return request.auth != null
+        && firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid));
+    }
+    function allowedType() {
+      return request.resource.contentType in [
+        'application/pdf',
+        'application/msword',
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        'image/jpeg',
+        'image/png'
+      ];
+    }
+    function allowedSize() {
+      return request.resource.size > 0
+        && request.resource.size <= 10 * 1024 * 1024;
+    }
+
+    match /submissions/{submissionId}/{fileName} {
+      allow create: if allowedType() && allowedSize()
+        && submissionId.size() <= 80
+        && fileName.size() <= 140;
+      allow get, list: if isAdmin();
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

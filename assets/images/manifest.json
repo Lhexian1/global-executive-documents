@@ -1,0 +1,440 @@
+{
+  "hero": [
+    {
+      "file": "hero-01.webp",
+      "alt": "Board members seated at a long table in a bright boardroom",
+      "width": 1100,
+      "height": 575
+    },
+    {
+      "file": "hero-02.webp",
+      "alt": "Executives reviewing papers around a boardroom table",
+      "width": 1400,
+      "height": 933
+    },
+    {
+      "file": "hero-03.webp",
+      "alt": "Professionals planning around a table",
+      "width": 1400,
+      "height": 933
+    },
+    {
+      "file": "hero-04.webp",
+      "alt": "Woman leading a boardroom discussion",
+      "width": 1400,
+      "height": 933
+    },
+    {
+      "file": "hero-05.webp",
+      "alt": "Directors reviewing papers in a meeting",
+      "width": 1400,
+      "height": 933
+    },
+    {
+      "file": "hero-06.webp",
+      "alt": "Leader presenting to colleagues",
+      "width": 1400,
+      "height": 933
+    },
+    {
+      "file": "hero-07.webp",
+      "alt": "Colleagues discussing documents around a table beside large windows",
+      "width": 1100,
+      "height": 575
+    },
+    {
+      "file": "hero-08.webp",
+      "alt": "Diverse colleagues meeting around a table with papers and laptops",
+      "width": 1100,
+      "height": 733
+    },
+    {
+      "file": "hero-09.webp",
+      "alt": "Diverse colleagues reviewing documents",
+      "width": 1400,
+      "height": 933
+    },
+    {
+      "file": "hero-10.webp",
+      "alt": "Speaker addressing an audience",
+      "width": 1400,
+      "height": 935
+    }
+  ],
+  "people": [
+    {
+      "file": "people-01.webp",
+      "alt": "Executive beside a laptop and notebook",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "file": "people-02.webp",
+      "alt": "Executive working on a laptop",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "file": "people-03.webp",
+      "alt": "Executive in a suit standing before a modern glass building",
+      "width": 1100,
+      "height": 734
+    },
+    {
+      "file": "people-04.webp",
+      "alt": "Executive woman seated at a desk in an office",
+      "width": 1100,
+      "height": 733
+    },
+    {
+      "file": "people-05.webp",
+      "alt": "Senior woman executive holding a folder in a boardroom",
+      "width": 1000,
+      "height": 667
+    },
+    {
+      "file": "people-06.webp",
+      "alt": "Senior executive in discussion across a desk with a visitor",
+      "width": 1100,
+      "height": 734
+    },
+    {
+      "file": "people-07.webp",
+      "alt": "Two executives seated at a boardroom table",
+      "width": 1100,
+      "height": 734
+    },
+    {
+      "file": "people-08.webp",
+      "alt": "Two directors reviewing papers together at a boardroom table",
+      "width": 1100,
+      "height": 733
+    },
+    {
+      "file": "people-09.webp",
+      "alt": "Two professionals in an interview across a boardroom table",
+      "width": 1100,
+      "height": 733
+    },
+    {
+      "file": "people-10.webp",
+      "alt": "Executive seated across a boardroom table during a meeting",
+      "width": 1100,
+      "height": 733
+    },
+    {
+      "file": "people-11.webp",
+      "alt": "Graduates in gowns standing together outdoors",
+      "width": 1000,
+      "height": 667
+    },
+    {
+      "file": "people-12.webp",
+      "alt": "Young professionals talking around laptops at a shared desk",
+      "width": 1100,
+      "height": 733
+    },
+    {
+      "file": "people-13.webp",
+      "alt": "Young colleagues gathered around a laptop for a video call",
+      "width": 1100,
+      "height": 733
+    },
+    {
+      "file": "people-14.webp",
+      "alt": "Three women directors holding documents at a meeting table",
+      "width": 1100,
+      "height": 575
+    },
+    {
+      "file": "people-15.webp",
+      "alt": "Women professionals talking at a networking table",
+      "width": 1100,
+      "height": 735
+    },
+    {
+      "file": "people-16.webp",
+      "alt": "Four professionals standing together at a conference",
+      "width": 1100,
+      "height": 734
+    },
+    {
+      "file": "people-17.webp",
+      "alt": "Professionals standing and talking at a networking event",
+      "width": 1100,
+      "height": 575
+    },
+    {
+      "file": "people-18.webp",
+      "alt": "Professionals networking in small groups beside large windows",
+      "width": 1100,
+      "height": 575
+    },
+    {
+      "file": "people-19.webp",
+      "alt": "Executive speaking from a podium",
+      "width": 1200,
+      "height": 1800
+    },
+    {
+      "file": "people-20.webp",
+      "alt": "Executive standing beside a desk",
+      "width": 1200,
+      "height": 1797
+    },
+    {
+      "file": "people-21.webp",
+      "alt": "Senior professional working on a laptop",
+      "width": 1200,
+      "height": 1800
+    },
+    {
+      "file": "people-22.webp",
+      "alt": "Young professional writing beside a laptop",
+      "width": 1200,
+      "height": 1800
+    },
+    {
+      "file": "people-23.webp",
+      "alt": "Professor standing before students in a lecture hall",
+      "width": 1100,
+      "height": 733
+    },
+    {
+      "file": "people-24.webp",
+      "alt": "Lecturer with a laptop in a tiered lecture hall",
+      "width": 1100,
+      "height": 575
+    },
+    {
+      "file": "people-25.webp",
+      "alt": "Students raising hands during a lecture",
+      "width": 1100,
+      "height": 733
+    },
+    {
+      "file": "people-26.webp",
+      "alt": "Researcher looking through a microscope in a laboratory",
+      "width": 1100,
+      "height": 733
+    },
+    {
+      "file": "people-27.webp",
+      "alt": "Woman presenting to colleagues seated at a meeting table",
+      "width": 1100,
+      "height": 575
+    },
+    {
+      "file": "people-28.webp",
+      "alt": "Woman presenting a chart on a whiteboard to colleagues",
+      "width": 1100,
+      "height": 733
+    },
+    {
+      "file": "people-29.webp",
+      "alt": "Professional in a suit in a negotiation meeting",
+      "width": 1100,
+      "height": 734
+    },
+    {
+      "file": "people-30.webp",
+      "alt": "Colleagues working and talking at office desks",
+      "width": 1100,
+      "height": 575
+    }
+  ],
+  "service": [
+    {
+      "file": "service-01.webp",
+      "alt": "Hands signing a formal document",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "file": "service-02.webp",
+      "alt": "Hands signing a document in a monochrome close view",
+      "width": 1000,
+      "height": 751
+    },
+    {
+      "file": "service-03.webp",
+      "alt": "Hands writing in an open notebook",
+      "width": 1100,
+      "height": 733
+    },
+    {
+      "file": "service-04.webp",
+      "alt": "Hands writing in a notebook",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "file": "service-05.webp",
+      "alt": "Hands writing on paper beside a laptop",
+      "width": 1100,
+      "height": 733
+    },
+    {
+      "file": "service-06.webp",
+      "alt": "Overhead view of a person working with documents at a desk",
+      "width": 1100,
+      "height": 575
+    },
+    {
+      "file": "service-07.webp",
+      "alt": "Colleagues writing and reviewing documents at a desk",
+      "width": 1000,
+      "height": 667
+    },
+    {
+      "file": "service-08.webp",
+      "alt": "Two professionals reviewing a document together beside a laptop",
+      "width": 1100,
+      "height": 575
+    },
+    {
+      "file": "service-09.webp",
+      "alt": "Two executives reviewing a paper together in an office",
+      "width": 1100,
+      "height": 619
+    },
+    {
+      "file": "service-10.webp",
+      "alt": "Professional holding an open portfolio binder",
+      "width": 1100,
+      "height": 733
+    },
+    {
+      "file": "service-11.webp",
+      "alt": "Executive holding an open folder beside a window",
+      "width": 1100,
+      "height": 733
+    },
+    {
+      "file": "service-12.webp",
+      "alt": "Woman holding an open folder in an office",
+      "width": 1100,
+      "height": 730
+    },
+    {
+      "file": "service-13.webp",
+      "alt": "Colleagues reviewing work on a screen and in a folder",
+      "width": 1100,
+      "height": 575
+    },
+    {
+      "file": "service-14.webp",
+      "alt": "Close view of a handshake between two professionals",
+      "width": 1100,
+      "height": 575
+    },
+    {
+      "file": "service-15.webp",
+      "alt": "Handshake across a table",
+      "width": 1200,
+      "height": 800
+    },
+    {
+      "file": "service-16.webp",
+      "alt": "Professionals shaking hands across a desk after a discussion",
+      "width": 1100,
+      "height": 575
+    },
+    {
+      "file": "service-17.webp",
+      "alt": "Woman working with a calculator, laptop and papers at a desk",
+      "width": 1100,
+      "height": 733
+    },
+    {
+      "file": "service-18.webp",
+      "alt": "Man writing notes among papers beside a tablet",
+      "width": 1100,
+      "height": 733
+    },
+    {
+      "file": "service-19.webp",
+      "alt": "Woman writing on documents at a desk",
+      "width": 1100,
+      "height": 735
+    },
+    {
+      "file": "service-20.webp",
+      "alt": "Colleagues smiling over documents and a laptop at a table",
+      "width": 1100,
+      "height": 733
+    }
+  ],
+  "samples": [
+    {
+      "file": "sample-01.webp",
+      "title": "Chief Operating Officer sample document",
+      "alt": "Illustrative sample document for a Chief Operating Officer, with the name, photo and contact details pixelated for privacy",
+      "width": 900,
+      "height": 1273
+    },
+    {
+      "file": "sample-02.webp",
+      "title": "Finance Director sample document",
+      "alt": "Illustrative sample document for a Finance Director, with the name, photo and contact details pixelated for privacy",
+      "width": 900,
+      "height": 1273
+    },
+    {
+      "file": "sample-03.webp",
+      "title": "Graduate Analyst sample document",
+      "alt": "Illustrative sample document for a Graduate Analyst, with the name, photo and contact details pixelated for privacy",
+      "width": 900,
+      "height": 1273
+    },
+    {
+      "file": "sample-04.webp",
+      "title": "HR Manager sample document",
+      "alt": "Illustrative sample document for a HR Manager, with the name, photo and contact details pixelated for privacy",
+      "width": 900,
+      "height": 1273
+    },
+    {
+      "file": "sample-05.webp",
+      "title": "Board Director sample document",
+      "alt": "Illustrative sample document for a Board Director, with the name, photo and contact details pixelated for privacy",
+      "width": 900,
+      "height": 1273
+    },
+    {
+      "file": "sample-06.webp",
+      "title": "Project Manager sample document",
+      "alt": "Illustrative sample document for a Project Manager, with the name, photo and contact details pixelated for privacy",
+      "width": 900,
+      "height": 1273
+    },
+    {
+      "file": "sample-07.webp",
+      "title": "Marketing Lead sample document",
+      "alt": "Illustrative sample document for a Marketing Lead, with the name, photo and contact details pixelated for privacy",
+      "width": 900,
+      "height": 1273
+    },
+    {
+      "file": "sample-08.webp",
+      "title": "Academic Researcher sample document",
+      "alt": "Illustrative sample document for a Academic Researcher, with the name, photo and contact details pixelated for privacy",
+      "width": 900,
+      "height": 1273
+    },
+    {
+      "file": "sample-09.webp",
+      "title": "Operations Manager sample document",
+      "alt": "Illustrative sample document for a Operations Manager, with the name, photo and contact details pixelated for privacy",
+      "width": 900,
+      "height": 1273
+    },
+    {
+      "file": "sample-10.webp",
+      "title": "Sales Executive sample document",
+      "alt": "Illustrative sample document for a Sales Executive, with the name, photo and contact details pixelated for privacy",
+      "width": 900,
+      "height": 1273
+    }
+  ]
+}

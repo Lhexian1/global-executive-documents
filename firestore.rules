@@ -1,0 +1,83 @@
+rules_version = '2';
+
+// Global Executive Documents Firestore rules.
+// Public visitors may only CREATE a validated submission.
+// They can never read, list, edit or delete submissions.
+// Public content is read only. Only approved admins can change content
+// or read submissions. A new account has no admin rights until the owner
+// adds an admins/{uid} document in the Firebase console.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function isShortString(value, max) {
+      return value is string && value.size() <= max;
+    }
+    function validSubmission() {
+      let d = request.resource.data;
+      return d.keys().hasOnly([
+          'service', 'serviceName', 'fullName', 'email', 'phone', 'country',
+          'careerLevel', 'targetRole', 'deadline', 'preferredContact',
+          'projectDetails', 'answers', 'consent', 'honeypot', 'source',
+          'reference', 'attachments', 'status', 'read', 'notes', 'createdAt'
+        ])
+        && isShortString(d.service, 80) && d.service.size() > 0
+        && isShortString(d.serviceName, 120)
+        && isShortString(d.fullName, 160) && d.fullName.size() >= 2
+        && isShortString(d.email, 200)
+        && d.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && isShortString(d.phone, 40) && d.phone.size() >= 5
+        && isShortString(d.country, 100) && d.country.size() > 0
+        && isShortString(d.careerLevel, 60) && d.careerLevel.size() > 0
+        && isShortString(d.targetRole, 200)
+        && isShortString(d.deadline, 20)
+        && d.preferredContact in ['Email', 'Phone', 'WhatsApp']
+        && isShortString(d.projectDetails, 8000) && d.projectDetails.size() >= 20
+        && d.answers is map && d.answers.size() <= 12
+        && d.consent == true
+        && d.honeypot == ''
+        && d.source == 'website'
+        && isShortString(d.reference, 40) && d.reference.size() > 0
+        && d.attachments is list && d.attachments.size() <= 3
+        && d.status == 'New'
+        && d.read == false
+        && d.notes == ''
+        && d.createdAt == request.time;
+    }
+
+    match /submissions/{submissionId} {
+      allow create: if validSubmission();
+      allow get, list: if isAdmin();
+      allow update, delete: if isAdmin();
+    }
+
+    // Public content: anyone may read, only admins may write.
+    match /services/{docId}     { allow read: if true; allow write: if isAdmin(); }
+    match /plaques/{docId}      { allow read: if true; allow write: if isAdmin(); }
+    match /records/{docId}      { allow read: if true; allow write: if isAdmin(); }
+    match /timeline/{docId}     { allow read: if true; allow write: if isAdmin(); }
+    match /testimonials/{docId} { allow read: if true; allow write: if isAdmin(); }
+    match /images/{docId}       { allow read: if true; allow write: if isAdmin(); }
+    match /settings/{docId}     { allow read: if true; allow write: if isAdmin(); }
+
+    // Admin list: an admin may read their own entry to prove membership.
+    // Nobody can write this collection from the client. The owner manages
+    // it in the Firebase console only.
+    match /admins/{uid} {
+      allow get: if isSignedIn() && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
