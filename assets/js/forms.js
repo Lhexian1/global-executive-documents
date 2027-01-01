@@ -7,15 +7,6 @@
   if (!form) return;
   var D = window.GED_DATA || {};
   var base = document.body.getAttribute("data-base") || "../";
-  var MAX_FILES = 3, MAX_SIZE = 10 * 1024 * 1024;
-  var ALLOWED = {
-    "application/pdf": "PDF",
-    "application/msword": "DOC",
-    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "DOCX",
-    "image/jpeg": "JPG",
-    "image/png": "PNG"
-  };
-  var ALLOWED_EXT = ["pdf", "doc", "docx", "jpg", "jpeg", "png"];
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -28,8 +19,6 @@
   var specificBox = el("service-questions");
   var statusBox = el("form-status");
   var submitBtn = el("submit-btn");
-  var fileInput = el("field-files");
-  var fileList = el("file-list");
   var submitting = false;
 
   /* Build the service picker: 20 services, Something else, general contact. */
@@ -99,29 +88,6 @@
   }
   renderQuestions();
 
-  /* File validation */
-  function validateFiles() {
-    var files = Array.prototype.slice.call(fileInput.files || []);
-    var errors = [];
-    if (files.length > MAX_FILES) errors.push("Please attach at most " + MAX_FILES + " files.");
-    files.forEach(function (f) {
-      var ext = (f.name.split(".").pop() || "").toLowerCase();
-      if (!ALLOWED[f.type] && ALLOWED_EXT.indexOf(ext) === -1) {
-        errors.push(f.name + " is not an accepted type. Use PDF, DOC, DOCX, JPG or PNG.");
-      }
-      if (f.size > MAX_SIZE) errors.push(f.name + " is larger than 10 MB.");
-      if (f.size === 0) errors.push(f.name + " appears to be empty.");
-    });
-    return { files: files, errors: errors };
-  }
-  fileInput.addEventListener("change", function () {
-    var result = validateFiles();
-    fileList.innerHTML = result.files.map(function (f) {
-      return "<li>" + esc(f.name) + " (" + (f.size / 1024 / 1024).toFixed(2) + " MB)</li>";
-    }).join("");
-    setError("field-files", result.errors.join(" "));
-  });
-
   function setError(fieldId, message) {
     var input = el(fieldId), err = el("err-" + fieldId);
     if (err) { err.textContent = message || ""; err.classList.toggle("show", Boolean(message)); }
@@ -165,8 +131,6 @@
       var v = value("q-" + q.id);
       ok = check("q-" + q.id, v ? "" : "This answer helps us prepare your quote. Please complete it.") && ok;
     });
-    var fileResult = validateFiles();
-    ok = check("field-files", fileResult.errors.join(" ")) && ok;
     var consent = el("field-consent");
     ok = check("field-consent", consent.checked ? "" :
       "Please confirm you have read the Privacy Policy so we can handle your request.") && ok;
@@ -207,7 +171,6 @@
       honeypot: "",
       source: "website"
     };
-    var files = validateFiles().files;
 
     if (!window.GED_Firebase || !window.GED_Firebase.isConfigured()) {
       showStatus("info",
@@ -216,25 +179,12 @@
         "service is switched on, or use the contact details on this page if they are shown.");
       return;
     }
-    if (files.length && !window.GED_Firebase.storageConfigured()) {
-      showStatus("error",
-        "<strong>File uploads are not yet connected, so nothing has been sent and your files have not been received.</strong> " +
-        "Please remove the attachments and send the request without them, or wait until uploads are switched on.");
-      return;
-    }
 
     submitting = true;
     submitBtn.disabled = true;
     submitBtn.textContent = "Sending your request...";
-    var progressShell = el("upload-progress");
-    var progressFill = el("upload-progress-fill");
-    var progressText = el("upload-progress-text");
-    if (files.length && progressShell) progressShell.classList.add("show");
 
-    window.GED_Firebase.submitRequest(payload, files, function (pct) {
-      if (progressFill) progressFill.style.width = pct + "%";
-      if (progressText) progressText.textContent = "Uploading attachments: " + pct + "%";
-    }).then(function (result) {
+    window.GED_Firebase.submitRequest(payload, [], null).then(function (result) {
       showStatus("success",
         "<strong>Thank you. Your request has been received.</strong><br>" +
         "Your reference number is <strong>" + esc(result.reference) + "</strong>. " +
@@ -242,20 +192,14 @@
         "Please keep the reference number for any follow up.");
       form.reset();
       renderQuestions();
-      fileList.innerHTML = "";
     }).catch(function (err) {
       var msg = "<strong>Your request could not be sent, so it has not been received.</strong> " +
         "Please check your connection and try again. Your answers are still on this page.";
-      if (err && err.message === "storage-not-configured") {
-        msg = "<strong>File uploads are not yet connected, so nothing has been sent and your files have not been received.</strong>";
-      }
       showStatus("error", msg);
     }).finally(function () {
       submitting = false;
       submitBtn.disabled = false;
       submitBtn.textContent = "Send my request";
-      if (progressShell) progressShell.classList.remove("show");
-      if (progressFill) progressFill.style.width = "0";
     });
   });
 })();

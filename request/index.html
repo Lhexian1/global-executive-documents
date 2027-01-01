@@ -31,7 +31,7 @@
 <main id="main">
 <section class="page-hero"><div class="wrap"><p class="eyebrow">Request a Service</p>
 <h1>Tell us what you need. We will reply with a quote.</h1>
-<p class="prose">Choose your document, answer a few focused questions and attach your current résumé, job advert or brief if you have one. Fields marked with an asterisk are required.</p>
+<p class="prose">Choose your document and answer a few focused questions about your goal. Fields marked with an asterisk are required.</p>
 </div></section>
 <section><div class="wrap">
 <div class="contact-cards">
@@ -83,21 +83,13 @@
 <p class="field-error" id="err-preferred-contact" role="alert"></p></div>
 <div class="field"><label for="field-details">Project details *</label>
 <textarea id="field-details" name="projectDetails" rows="6" required
-placeholder="Tell us about your goal, your timeline and anything we should know before quoting."></textarea>
+placeholder="Tell us about your goal, your timeline and anything we should know before quoting. You can paste your current résumé or a job advert here."></textarea>
+<p class="help">Paste your current résumé, a job advert or your brief into this box if it helps. Documents can also be sent by email or WhatsApp once we reply.</p>
 <p class="field-error" id="err-field-details" role="alert"></p></div>
-<div class="field"><label for="field-files">Attach files</label>
-<input type="file" id="field-files" name="files" multiple
-accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png">
-<p class="help">PDF, DOC, DOCX, JPG or PNG. Up to 3 files, 10 MB each. A current résumé, job advert or brief helps us quote accurately.</p>
-<ul class="file-list" id="file-list"></ul>
-<p class="field-error" id="err-field-files" role="alert"></p></div>
-<div class="progress-shell" id="upload-progress">
-<p id="upload-progress-text">Uploading attachments: 0%</p>
-<div class="progress-bar"><div class="progress-fill" id="upload-progress-fill"></div></div></div>
 <div class="honeypot" aria-hidden="true"><label for="field-website">Leave this field empty</label>
 <input type="text" id="field-website" name="website" tabindex="-1" autocomplete="off"></div>
 <div class="field consent"><input type="checkbox" id="field-consent" name="consent" required>
-<label for="field-consent" style="font-weight:500">I have read the <a href="../privacy/">Privacy Policy</a> and I agree that Global Executive Documents may use my details and attachments to prepare a quote and carry out my request. *</label></div>
+<label for="field-consent" style="font-weight:500">I have read the <a href="../privacy/">Privacy Policy</a> and I agree that Global Executive Documents may use my details to prepare a quote and carry out my request. *</label></div>
 <p class="field-error" id="err-field-consent" role="alert"></p>
 </fieldset>
 <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
@@ -106,7 +98,7 @@ accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,application/pdf,application/msword,appli
 </form></div>
 <div><p class="eyebrow">What happens next</p><h2>From request to quote</h2><hr class="rule-brass">
 <ol class="steps" style="grid-template-columns:1fr;gap:1.4rem">
-<li><span class="step-num">1</span><h3>We read your request</h3><p>Every request is read carefully, including attachments, before we reply.</p></li>
+<li><span class="step-num">1</span><h3>We read your request</h3><p>Every request is read carefully before we reply.</p></li>
 <li><span class="step-num">2</span><h3>You receive a quote</h3><p>We reply by your preferred contact method with a quote and the next steps. There is no obligation.</p></li>
 <li><span class="step-num">3</span><h3>Consultation and drafting</h3><p>Once you accept, we consult, research and draft, then refine the document with you.</p></li>
 </ol>

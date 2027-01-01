@@ -136,8 +136,8 @@ check("Sample viewer with Escape close",
   siteJs.includes("sample-viewer") && siteJs.includes("Escape"));
 check("Form validation, honeypot, file limits present",
   formsJs.includes("honeypot") || formsJs.includes("field-website"));
-check("Form enforces 3 files and 10 MB",
-  formsJs.includes("MAX_FILES = 3") && formsJs.includes("10 * 1024 * 1024"));
+check("Form has no file upload (no Storage, no Blaze)",
+  !formsJs.includes("field-files") && !read("request/index.html").includes('type="file"'));
 check("Form never fakes success when unconfigured",
   formsJs.includes("not yet connected") && formsJs.includes("has not been sent"));
 check("Reference only after save", clientJs.includes("serverTimestamp") && formsJs.includes("reference"));
@@ -150,8 +150,8 @@ check("Admin CSV export, statuses, delete present",
 const fsRules = read("firestore.rules"), stRules = read("storage.rules");
 check("Firestore rules: public create only, validated",
   fsRules.includes("allow create: if validSubmission()") &&
-  fsRules.includes("d.status == 'New'") && fsRules.includes("request.time") &&
-  fsRules.includes("d.honeypot == ''"));
+  fsRules.includes("d['status'] == 'New'") && fsRules.includes("request.time") &&
+  fsRules.includes("d['honeypot'] == ''"));
 check("Firestore rules: submissions read admin only",
   fsRules.includes("allow get, list: if isAdmin()"));
 check("Firestore rules: admin check via admins collection",
