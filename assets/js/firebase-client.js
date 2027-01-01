@@ -12,7 +12,7 @@
   }
   function storageConfigured() {
     var c = window.GED_FIREBASE_CONFIG || {};
-    return Boolean(isConfigured() && c.storageBucket);
+    return Boolean(isConfigured() && c.storageBucket && window.GED_STORAGE_ENABLED);
   }
 
   function loadApp() {

@@ -162,8 +162,9 @@ check("Storage rules: type and size caps, admin read",
   stRules.includes("10 * 1024 * 1024") && stRules.includes("application/pdf") &&
   stRules.includes("allow get, list: if isAdmin()") &&
   stRules.includes("firestore.exists"));
-check("Firebase config ships empty and honest",
-  read("assets/js/firebase-config.js").includes('apiKey: ""'));
+check("Firebase config wired to global-executive-documents project",
+  read("assets/js/firebase-config.js").includes('projectId: "global-executive-documents"') &&
+  read("assets/js/firebase-config.js").includes("GED_STORAGE_ENABLED"));
 
 /* Serve locally and fetch pages, links, images */
 const MIME = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript",
