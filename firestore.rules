@@ -17,8 +17,8 @@ service cloud.firestore {
       return isSignedIn()
         && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
-    function isShortString(value, max) {
-      return value is string && value.size() <= max;
+    function isShortString(v, limit) {
+      return v is string && v.size() <= limit;
     }
     function validSubmission() {
       let d = request.resource.data;
@@ -28,28 +28,28 @@ service cloud.firestore {
           'projectDetails', 'answers', 'consent', 'honeypot', 'source',
           'reference', 'attachments', 'status', 'read', 'notes', 'createdAt'
         ])
-        && isShortString(d.service, 80) && d.service.size() > 0
-        && isShortString(d.serviceName, 120)
-        && isShortString(d.fullName, 160) && d.fullName.size() >= 2
-        && isShortString(d.email, 200)
-        && d.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
-        && isShortString(d.phone, 40) && d.phone.size() >= 5
-        && isShortString(d.country, 100) && d.country.size() > 0
-        && isShortString(d.careerLevel, 60) && d.careerLevel.size() > 0
-        && isShortString(d.targetRole, 200)
-        && isShortString(d.deadline, 20)
-        && d.preferredContact in ['Email', 'Phone', 'WhatsApp']
-        && isShortString(d.projectDetails, 8000) && d.projectDetails.size() >= 20
-        && d.answers is map && d.answers.size() <= 12
-        && d.consent == true
-        && d.honeypot == ''
-        && d.source == 'website'
-        && isShortString(d.reference, 40) && d.reference.size() > 0
-        && d.attachments is list && d.attachments.size() <= 3
-        && d.status == 'New'
-        && d.read == false
-        && d.notes == ''
-        && d.createdAt == request.time;
+        && isShortString(d['service'], 80) && d['service'].size() > 0
+        && isShortString(d['serviceName'], 120)
+        && isShortString(d['fullName'], 160) && d['fullName'].size() >= 2
+        && isShortString(d['email'], 200)
+        && d['email'].matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && isShortString(d['phone'], 40) && d['phone'].size() >= 5
+        && isShortString(d['country'], 100) && d['country'].size() > 0
+        && isShortString(d['careerLevel'], 60) && d['careerLevel'].size() > 0
+        && isShortString(d['targetRole'], 200)
+        && isShortString(d['deadline'], 20)
+        && d['preferredContact'] in ['Email', 'Phone', 'WhatsApp']
+        && isShortString(d['projectDetails'], 8000) && d['projectDetails'].size() >= 20
+        && d['answers'] is map && d['answers'].size() <= 12
+        && d['consent'] == true
+        && d['honeypot'] == ''
+        && d['source'] == 'website'
+        && isShortString(d['reference'], 40) && d['reference'].size() > 0
+        && d['attachments'] is list && d['attachments'].size() <= 3
+        && d['status'] == 'New'
+        && d['read'] == false
+        && d['notes'] == ''
+        && d['createdAt'] == request.time;
     }
 
     match /submissions/{submissionId} {
