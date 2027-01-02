@@ -187,11 +187,14 @@
           esc((s.name + " " + s.who + " " + s.summary).toLowerCase()) + '">' +
           '<div class="service-media"><img src="' + base + "assets/images/" + esc(s.image) +
           '" alt="' + esc(s.imageAlt) + '" width="1200" height="900" loading="lazy"></div>' +
-          '<div class="service-body"><p class="service-who">' + esc(cat.name) + "</p><h3>" + esc(s.name) + "</h3>" +
+          '<div class="service-body"><p class="application-badge">For <span>executive applications</span></p>' +
+          '<p class="service-who">' + esc(cat.name) + "</p><h3>" + esc(s.name) + "</h3>" +
           "<p><strong>Who it is for:</strong> " + esc(s.who) + "</p><p>" + esc(s.summary) + "</p>" +
           '<div class="service-outcome"><p><strong>What it does for you:</strong> ' + esc(s.outcome) + "</p></div>" +
           "<h4>What is included</h4><ul class=\"inclusions\">" +
           s.inclusions.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul>" +
+          '<p class="application-note"><span><strong>Used to submit executive applications.</strong> ' +
+          'This document strengthens your application before the interview and improves your chance of being shortlisted.</span></p>' +
           '<p class="quote-note">Request a quote</p><div class="service-actions">' +
           '<a class="btn" href="' + base + "request/?service=" + s.slug + '">Request this document</a>' +
           "</div></div></article>";
@@ -272,16 +275,25 @@
   }
 
 
-  /* Motion themes. All styling lives in assets/css/site.css.
-     This only marks elements for reveal, reports scroll progress
-     for the sunset pages, and drops a ripple where a visitor
-     touches the home hero. */
-  (function motionThemes() {
-    var page = document.body.className;
-    var themed = /page-(home|services|sunset)/.test(page);
-    if (!themed || reduced) return;
+  /* Refined motion: gentle reveal on scroll and a reading progress bar.
+     All styling lives in the page stylesheet. */
+  (function refinedMotion() {
+    var bar = document.createElement("div");
+    bar.className = "scroll-progress";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+    var ticking = false;
+    function progress() {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (max > 0 ? Math.min(window.scrollY / max, 1) * 100 : 0) + "%";
+      ticking = false;
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(progress); }
+    }, { passive: true });
+    progress();
+    if (reduced) return;
     document.body.classList.add("motion-ready");
-
     var targets = document.querySelectorAll(
       "main section .wrap > *, .service-card, .plaque, .sample-card, " +
       ".highlight-row, .audience-cell, .steps li, .value-item, " +
@@ -305,42 +317,7 @@
     } else {
       seen.forEach(function (node) { node.classList.add("in-view"); });
     }
-
     setTimeout(function () { seen.forEach(function (n) { n.classList.add("in-view"); }); }, 2500);
-
-    if (page.indexOf("page-sunset") !== -1) {
-      var ticking = false;
-      function sunset() {
-        var max = document.documentElement.scrollHeight - window.innerHeight;
-        var progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
-        document.body.style.setProperty("--sunset", progress.toFixed(3));
-        ticking = false;
-      }
-      window.addEventListener("scroll", function () {
-        if (!ticking) { ticking = true; requestAnimationFrame(sunset); }
-      }, { passive: true });
-      sunset();
-    }
-
-    if (page.indexOf("page-home") !== -1) {
-      var hero = document.querySelector(".hero");
-      if (hero) {
-        var last = 0;
-        hero.addEventListener("pointerdown", function (e) {
-          var now = Date.now();
-          if (now - last < 350) return;
-          last = now;
-          var box = hero.getBoundingClientRect();
-          var ripple = document.createElement("span");
-          ripple.className = "pond-ripple";
-          ripple.setAttribute("aria-hidden", "true");
-          ripple.style.setProperty("--x", (e.clientX - box.left) + "px");
-          ripple.style.setProperty("--y", (e.clientY - box.top) + "px");
-          hero.appendChild(ripple);
-          setTimeout(function () { ripple.remove(); }, 2500);
-        });
-      }
-    }
   })();
 
   /* CMS content: only replaces defaults when real entries exist. */
