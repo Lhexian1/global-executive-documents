@@ -436,18 +436,16 @@ body.motion-ready .reveal.in-view{opacity:1;transform:none}
 .footer-logo{height:72px;width:auto;display:block;margin-bottom:1.1rem}
 @media (max-width:560px){.logo img{height:40px}}
 
-.ink-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
-.hero-pause{position:absolute;right:1.2rem;bottom:1.2rem;z-index:5;background:rgba(11,11,11,.72);
-  color:#fff;border:1px solid rgba(255,255,255,.65);border-radius:999px;padding:.5rem 1.2rem;
-  font-family:var(--sans);font-weight:600;cursor:pointer;backdrop-filter:blur(8px)}
-.hero-pause:hover{background:var(--red);border-color:var(--red)}
 .hero-pairs-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:2rem}
 .hero-pair{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.7rem 1.8rem;
   box-shadow:0 16px 38px rgba(0,0,0,.07);transition:transform .4s ease,box-shadow .4s ease}
 .hero-pair:hover{transform:translateY(-6px);box-shadow:0 26px 52px rgba(0,0,0,.13)}
 .hero-pair h3{font-size:1.45rem}
 .hero-pair p{color:var(--slate)}
-@media (max-width:820px){.hero-pairs-grid{grid-template-columns:1fr}.hero-pause{right:.8rem;bottom:.8rem}}
+@media (max-width:820px){.hero-pairs-grid{grid-template-columns:1fr}}
+.hero-content{transition:opacity .7s ease}
+.hero-content.hero-fading{opacity:0}
+.hero-slide{transition:opacity 1.6s ease}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Global Executive Documents","url":"https://globalexecutivedocument.com/","description":"Résumés, board papers, strategy plans and executive profiles, written from the ground up.","areaServed":"Worldwide"}</script>
 </head>
@@ -460,7 +458,7 @@ body.motion-ready .reveal.in-view{opacity:1;transform:none}
 <a class="btn header-cta" href="./request/">Request a Service</a>
 </div></header>
 <main id="main">
-<section class="hero hero-flush"><div class="hero-slides" aria-hidden="true"><div class="hero-slide"><img src="./assets/images/hero-01.webp" alt="Board members seated at a long table in a bright boardroom" width="1100" height="575" class=""></div><div class="hero-slide"><img src="./assets/images/hero-02.webp" alt="Executives reviewing papers around a boardroom table" width="1400" height="933" loading="lazy" class=""></div><div class="hero-slide"><img src="./assets/images/hero-03.webp" alt="Professionals planning around a table" width="1400" height="933" loading="lazy" class=""></div><div class="hero-slide"><img src="./assets/images/hero-04.webp" alt="Woman leading a boardroom discussion" width="1400" height="933" loading="lazy" class=""></div><div class="hero-slide"><img src="./assets/images/hero-05.webp" alt="Directors reviewing papers in a meeting" width="1400" height="933" loading="lazy" class=""></div><div class="hero-slide"><img src="./assets/images/hero-06.webp" alt="Leader presenting to colleagues" width="1400" height="933" loading="lazy" class=""></div><div class="hero-slide"><img src="./assets/images/hero-07.webp" alt="Colleagues discussing documents around a table beside large windows" width="1100" height="575" loading="lazy" class=""></div><div class="hero-slide"><img src="./assets/images/hero-08.webp" alt="Diverse colleagues meeting around a table with papers and laptops" width="1100" height="733" loading="lazy" class=""></div><div class="hero-slide"><img src="./assets/images/hero-09.webp" alt="Diverse colleagues reviewing documents" width="1400" height="933" loading="lazy" class=""></div><div class="hero-slide"><img src="./assets/images/hero-10.webp" alt="Speaker addressing an audience" width="1400" height="935" loading="lazy" class=""></div></div>
+<section class="hero hero-flush"><div class="hero-slides" aria-hidden="true"><div class="hero-slide"><img src="./assets/images/hero-01.webp" alt="Board members seated at a long table in a bright boardroom" width="1100" height="575" class=""></div><div class="hero-slide"><img src="./assets/images/hero-02.webp" alt="Executives reviewing papers around a boardroom table" width="1400" height="933" loading="lazy" class=""></div><div class="hero-slide"><img src="./assets/images/hero-03.webp" alt="Professionals planning around a table" width="1400" height="933" loading="lazy" class=""></div><div class="hero-slide"><img src="./assets/images/hero-04.webp" alt="Woman leading a boardroom discussion" width="1400" height="933" loading="lazy" class=""></div><div class="hero-slide"><img src="./assets/images/hero-05.webp" alt="Directors reviewing papers in a meeting" width="1400" height="933" loading="lazy" class=""></div><div class="hero-slide"><img src="./assets/images/hero-06.webp" alt="Leader presenting to colleagues" width="1400" height="933" loading="lazy" class=""></div><div class="hero-slide"><img src="./assets/images/hero-07.webp" alt="Colleagues discussing documents around a table beside large windows" width="1100" height="575" loading="lazy" class=""></div><div class="hero-slide"><img src="./assets/images/hero-08.webp" alt="Diverse colleagues meeting around a table with papers and laptops" width="1100" height="733" loading="lazy" class=""></div><div class="hero-slide"><img src="./assets/images/hero-09.webp" alt="Diverse colleagues reviewing documents" width="1400" height="933" loading="lazy" class=""></div><div class="hero-slide"><img src="./assets/images/hero-10.webp" alt="Speaker addressing an audience" width="1400" height="935" loading="lazy" class=""></div><div class="hero-slide"><img src="./assets/images/people-01.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-02.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-03.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-04.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-05.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-06.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-07.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-08.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-09.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-10.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-11.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-12.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-13.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-14.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-15.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-16.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-17.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-18.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-19.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-20.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-21.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-22.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-23.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-24.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-25.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-26.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-27.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-28.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-29.webp" alt="" width="1200" height="800" loading="lazy"></div><div class="hero-slide"><img src="./assets/images/people-30.webp" alt="" width="1200" height="800" loading="lazy"></div></div>
 <div class="wrap"><div class="hero-content">
 <p class="eyebrow">Global Executive Documents</p>
 <h1>Documents worthy of the position you hold, and the one you want next.</h1>
@@ -515,7 +513,7 @@ body.motion-ready .reveal.in-view{opacity:1;transform:none}
 <p>Documents written from the ground up for every career level, from a first résumé to board papers and executive profiles.</p>
 <p data-contact-email>Email: <a href="mailto:info@globalexecutivedocument.com">info@globalexecutivedocument.com</a></p>
 <p class="hidden" data-contact-phone>Phone: <a href="#"> </a></p>
-<p class="hidden" data-contact-whatsapp>WhatsApp: <a href="#" target="_blank" rel="noopener"> </a></p></div>
+</div>
 <div><h3>Menu</h3><ul class="footer-nav"><li><a href="./">Home</a></li><li><a href="./services/">Services</a></li><li><a href="./achievements/">Achievements</a></li><li><a href="./about/">About &amp; Values</a></li><li><a href="./request/">Contact</a></li></ul></div>
 <div><h3>Start here</h3><ul class="footer-nav">
 <li><a href="./services/">See all 20 services</a></li>
@@ -528,10 +526,10 @@ body.motion-ready .reveal.in-view{opacity:1;transform:none}
 <div class="viewer" id="sample-viewer" role="dialog" aria-modal="true" aria-label="Document viewer">
 <button type="button" class="viewer-close">Close</button>
 <figure><img src="" alt=""></figure></div>
-<script src="./assets/js/data.js?v=20270102g"></script>
-<script src="./assets/js/firebase-config.js?v=20270102g"></script>
-<script src="./assets/js/firebase-client.js?v=20270102g"></script>
-<script src="./assets/js/site.js?v=20270102g"></script>
+<script src="./assets/js/data.js?v=20270102h"></script>
+<script src="./assets/js/firebase-config.js?v=20270102h"></script>
+<script src="./assets/js/firebase-client.js?v=20270102h"></script>
+<script src="./assets/js/site.js?v=20270102h"></script>
 
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body></html>

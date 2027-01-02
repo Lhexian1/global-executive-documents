@@ -119,7 +119,7 @@
     ok = check("field-name", value("field-name").length >= 2 ? "" : "Please enter your full name.") && ok;
     var email = value("field-email");
     ok = check("field-email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "" : "Please enter a valid email address.") && ok;
-    ok = check("field-phone", value("field-phone").length >= 5 ? "" : "Please enter a phone or WhatsApp number.") && ok;
+    ok = check("field-phone", value("field-phone").length >= 5 ? "" : "Please enter a phone number.") && ok;
     ok = check("field-country", value("field-country") ? "" : "Please enter your country.") && ok;
     ok = check("field-level", value("field-level") ? "" : "Please choose your career level.") && ok;
     ok = check("field-details", value("field-details").length >= 20 ? "" :
