@@ -109,7 +109,7 @@
   var walls = document.querySelectorAll("[data-plaque-wall]");
   walls.forEach(renderStandards);
 
-  /* Scrolling record strip with pause button. Standards until real records exist. */
+  /* Scrolling record strip. Standards until real records exist. */
   function renderStrip(items) {
     document.querySelectorAll("[data-record-strip]").forEach(function (shell) {
       var track = shell.querySelector(".strip-track");
@@ -118,15 +118,6 @@
         return '<span class="strip-item">' + esc(t) + "</span>";
       }).join("");
       track.innerHTML = html + html; /* doubled for a seamless loop */
-      var btn = shell.querySelector(".strip-pause");
-      if (btn && !btn.dataset.bound) {
-        btn.dataset.bound = "1";
-        btn.addEventListener("click", function () {
-          var paused = shell.classList.toggle("paused");
-          btn.textContent = paused ? "Play" : "Pause";
-          btn.setAttribute("aria-pressed", paused ? "true" : "false");
-        });
-      }
     });
   }
   if (D.standards) renderStrip(D.standards.map(function (s) { return s.title; }));

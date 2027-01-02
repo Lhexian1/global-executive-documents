@@ -128,7 +128,7 @@ const siteJs = read("assets/js/site.js"), formsJs = read("assets/js/forms.js"),
 check("Triple click copyright handler present",
   siteJs.includes("copyright-symbol") && siteJs.includes("2000") && siteJs.includes("admin/"));
 check("Hero crossfade every 6 seconds", siteJs.includes("6000"));
-check("Strip pause button wired", siteJs.includes("strip-pause"));
+check("No strip pause button", !siteJs.includes("strip-pause"));
 check("Services filter and search wired",
   siteJs.includes("data-filter") && siteJs.includes("service-search"));
 check("Request links use ?service=slug", siteJs.includes("request/?service="));
