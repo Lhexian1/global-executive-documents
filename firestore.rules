@@ -66,6 +66,7 @@ service cloud.firestore {
     match /testimonials/{docId} { allow read: if true; allow write: if isAdmin(); }
     match /images/{docId}       { allow read: if true; allow write: if isAdmin(); }
     match /settings/{docId}     { allow read: if true; allow write: if isAdmin(); }
+    match /heroTexts/{docId}    { allow read: if true; allow write: if isAdmin(); }
 
     // Admin list: an admin may read their own entry to prove membership.
     // Nobody can write this collection from the client. The owner manages

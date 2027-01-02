@@ -5,6 +5,456 @@ window.GED_DATA = {
     { id: "career-application", name: "Career Application Documents" },
     { id: "interview-offer", name: "Interview and Offer" }
   ],
+  heroPairs: [
+  {
+    "document": "Global Executive Documents",
+    "service": "",
+    "headline": "Documents worthy of the position you hold, and the one you want next.",
+    "supporting": "Résumés, board papers, strategy plans and executive profiles, written from the ground up around your record.",
+    "order": 0,
+    "hidden": false
+  },
+  {
+    "document": "Executive résumé",
+    "service": "executive-resume",
+    "headline": "You built the empire. Now own the page.",
+    "supporting": "Executive résumés that put your scale, results and leadership on the first page.",
+    "order": 1,
+    "hidden": false
+  },
+  {
+    "document": "Professional résumé",
+    "service": "professional-entry-level-resume",
+    "headline": "Experience whispers until someone gives it a voice.",
+    "supporting": "Professional résumés shaped around what you delivered, not only what you did.",
+    "order": 2,
+    "hidden": false
+  },
+  {
+    "document": "Entry-level résumé",
+    "service": "professional-entry-level-resume",
+    "headline": "No history? No problem. You have a beginning.",
+    "supporting": "First résumés that turn study, service and potential into a clear case.",
+    "order": 3,
+    "hidden": false
+  },
+  {
+    "document": "Graduate résumé",
+    "service": "professional-entry-level-resume",
+    "headline": "The gown comes off. The real entrance begins.",
+    "supporting": "Graduate résumés built on your projects, placements and strengths.",
+    "order": 4,
+    "hidden": false
+  },
+  {
+    "document": "Career change résumé",
+    "service": "professional-entry-level-resume",
+    "headline": "New road. Same fire.",
+    "supporting": "Career-change résumés that carry your proven skills into a new field.",
+    "order": 5,
+    "hidden": false
+  },
+  {
+    "document": "Return-to-work résumé",
+    "service": "professional-entry-level-resume",
+    "headline": "You paused. Your brilliance did not.",
+    "supporting": "Return-to-work résumés that lead with what you bring today.",
+    "order": 6,
+    "hidden": false
+  },
+  {
+    "document": "Academic CV",
+    "service": "curriculum-vitae",
+    "headline": "Your scholarship has depth. Let it cast a shadow.",
+    "supporting": "Academic CVs covering research, teaching, publications and service.",
+    "order": 7,
+    "hidden": false
+  },
+  {
+    "document": "Research profile",
+    "service": "curriculum-vitae",
+    "headline": "One question has kept you up for years. Make them feel it.",
+    "supporting": "Research profiles that explain your work to panels and partners.",
+    "order": 8,
+    "hidden": false
+  },
+  {
+    "document": "International CV",
+    "service": "curriculum-vitae",
+    "headline": "Borders are lines. Your ambition does not read them.",
+    "supporting": "CVs adapted to the conventions of the country and role you are targeting.",
+    "order": 9,
+    "hidden": false
+  },
+  {
+    "document": "Federal and public sector résumé",
+    "service": "supporting-statement-selection-criteria",
+    "headline": "Serving a nation starts with proving every word.",
+    "supporting": "Public sector applications matched closely to each stated requirement.",
+    "order": 10,
+    "hidden": false
+  },
+  {
+    "document": "Board résumé",
+    "service": "board-resume-director-profile",
+    "headline": "Boards have chairs. Earn the one with your name on it.",
+    "supporting": "Board résumés that highlight governance, oversight and committee experience.",
+    "order": 11,
+    "hidden": false
+  },
+  {
+    "document": "Director profile",
+    "service": "board-resume-director-profile",
+    "headline": "Judgement like yours should never sit in the footnotes.",
+    "supporting": "Director profiles that present your record of stewardship and decisions.",
+    "order": 12,
+    "hidden": false
+  },
+  {
+    "document": "CEO biography",
+    "service": "executive-biography",
+    "headline": "Before you say a word, your legacy has spoken.",
+    "supporting": "Chief executive biographies for boards, media and investors.",
+    "order": 13,
+    "hidden": false
+  },
+  {
+    "document": "Executive biography",
+    "service": "executive-biography",
+    "headline": "Some names are read. Yours should land.",
+    "supporting": "Biographies in short, medium and long versions, written from your record.",
+    "order": 14,
+    "hidden": false
+  },
+  {
+    "document": "Speaker biography",
+    "service": "executive-biography",
+    "headline": "Silence the room before you reach the microphone.",
+    "supporting": "Speaker biographies ready for programmes, websites and introductions.",
+    "order": 15,
+    "hidden": false
+  },
+  {
+    "document": "LinkedIn profile",
+    "service": "linkedin-profile-writing",
+    "headline": "Stop being searchable. Start being unforgettable.",
+    "supporting": "LinkedIn headlines, summaries and experience written in your voice.",
+    "order": 16,
+    "hidden": false
+  },
+  {
+    "document": "Personal brand statement",
+    "service": "executive-leadership-statement",
+    "headline": "When you leave the room, what stays behind?",
+    "supporting": "Brand statements that connect your strengths to the people who need them.",
+    "order": 17,
+    "hidden": false
+  },
+  {
+    "document": "Leadership statement",
+    "service": "executive-leadership-statement",
+    "headline": "Titles command attention. Conviction commands people.",
+    "supporting": "Leadership statements grounded in real decisions and real teams.",
+    "order": 18,
+    "hidden": false
+  },
+  {
+    "document": "Leadership philosophy",
+    "service": "leadership-philosophy",
+    "headline": "Write the law you lead by.",
+    "supporting": "Philosophy documents your team and board can understand and hold you to.",
+    "order": 19,
+    "hidden": false
+  },
+  {
+    "document": "Vision statement",
+    "service": "strategic-plan",
+    "headline": "Name the future before anyone else can see it.",
+    "supporting": "Vision statements for leaders, departments and organisations.",
+    "order": 20,
+    "hidden": false
+  },
+  {
+    "document": "Mission and values statement",
+    "service": "leadership-philosophy",
+    "headline": "What you refuse to trade is who you are.",
+    "supporting": "Mission and values documents written to guide daily choices.",
+    "order": 21,
+    "hidden": false
+  },
+  {
+    "document": "Cover letter",
+    "service": "cover-letter",
+    "headline": "Knock once. Make them remember the sound.",
+    "supporting": "Cover letters tailored to one role, one employer and one clear argument.",
+    "order": 22,
+    "hidden": false
+  },
+  {
+    "document": "Executive cover letter",
+    "service": "cover-letter",
+    "headline": "At the summit, every sentence carries weight.",
+    "supporting": "Executive letters linking your record to the organisation's priorities.",
+    "order": 23,
+    "hidden": false
+  },
+  {
+    "document": "Supporting statement",
+    "service": "supporting-statement-selection-criteria",
+    "headline": "They set the bar. Bring the evidence that clears it.",
+    "supporting": "Supporting statements organised around the criteria that will be scored.",
+    "order": 24,
+    "hidden": false
+  },
+  {
+    "document": "Selection criteria responses",
+    "service": "supporting-statement-selection-criteria",
+    "headline": "Claims are cheap. Proof walks in first.",
+    "supporting": "Structured answers drawn from situations you handled yourself.",
+    "order": 25,
+    "hidden": false
+  },
+  {
+    "document": "Expression of interest",
+    "service": "cover-letter",
+    "headline": "Do not wait for the door to have a handle.",
+    "supporting": "Expressions of interest that set out your value with focus.",
+    "order": 26,
+    "hidden": false
+  },
+  {
+    "document": "Personal statement",
+    "service": "supporting-statement-selection-criteria",
+    "headline": "Behind every grade is a fire no transcript can show.",
+    "supporting": "Personal statements for study, fellowships and professional programmes.",
+    "order": 27,
+    "hidden": false
+  },
+  {
+    "document": "Scholarship application",
+    "service": "supporting-statement-selection-criteria",
+    "headline": "Some dreams need funding. All of them need words.",
+    "supporting": "Scholarship statements that connect your record, need and goals.",
+    "order": 28,
+    "hidden": false
+  },
+  {
+    "document": "Fellowship application",
+    "service": "supporting-statement-selection-criteria",
+    "headline": "Give your purpose a passport.",
+    "supporting": "Fellowship applications built around purpose and contribution.",
+    "order": 29,
+    "hidden": false
+  },
+  {
+    "document": "Award nomination",
+    "service": "professional-portfolio",
+    "headline": "Quiet excellence has been quiet long enough.",
+    "supporting": "Nomination submissions that present achievements with clear evidence.",
+    "order": 30,
+    "hidden": false
+  },
+  {
+    "document": "Interview preparation brief",
+    "service": "interview-preparation-brief",
+    "headline": "Walk in like you have already had this conversation.",
+    "supporting": "Likely questions, answer outlines and evidence from your experience.",
+    "order": 31,
+    "hidden": false
+  },
+  {
+    "document": "Presentation for interview",
+    "service": "interview-preparation-brief",
+    "headline": "Own the screen. Then own the room.",
+    "supporting": "Interview presentations with a clear structure and a confident close.",
+    "order": 32,
+    "hidden": false
+  },
+  {
+    "document": "30-60-90 day plan",
+    "service": "plan-30-60-90",
+    "headline": "Day one is too late to start thinking.",
+    "supporting": "First-quarter plans with priorities, relationships and measures.",
+    "order": 33,
+    "hidden": false
+  },
+  {
+    "document": "Thank-you letter",
+    "service": "follow-up-thank-you-letters",
+    "headline": "The door closed. Your impression is still inside.",
+    "supporting": "Follow-up letters that are warm, prompt and specific.",
+    "order": 34,
+    "hidden": false
+  },
+  {
+    "document": "Negotiation letter",
+    "service": "offer-negotiation-resignation-letters",
+    "headline": "Know your worth. Then put it in writing.",
+    "supporting": "Negotiation letters that state your case with courtesy and evidence.",
+    "order": 35,
+    "hidden": false
+  },
+  {
+    "document": "Acceptance letter",
+    "service": "offer-negotiation-resignation-letters",
+    "headline": "Yes is a small word. Make it a grand entrance.",
+    "supporting": "Acceptance letters that confirm terms and set a professional tone.",
+    "order": 36,
+    "hidden": false
+  },
+  {
+    "document": "Resignation letter",
+    "service": "offer-negotiation-resignation-letters",
+    "headline": "Exit like someone they will call again.",
+    "supporting": "Resignation letters that protect relationships and your reputation.",
+    "order": 37,
+    "hidden": false
+  },
+  {
+    "document": "Promotion case",
+    "service": "supporting-statement-selection-criteria",
+    "headline": "Stop waiting to be noticed. Make the case.",
+    "supporting": "Promotion submissions that match your evidence to the higher role.",
+    "order": 38,
+    "hidden": false
+  },
+  {
+    "document": "Performance self-assessment",
+    "service": "professional-portfolio",
+    "headline": "You lived the year. Do not let it vanish.",
+    "supporting": "Self-assessments that record results, growth and next goals.",
+    "order": 39,
+    "hidden": false
+  },
+  {
+    "document": "Strategic plan",
+    "service": "strategic-plan",
+    "headline": "Hope is not a strategy. This is.",
+    "supporting": "Strategic plans with objectives, owners, timelines and measures.",
+    "order": 40,
+    "hidden": false
+  },
+  {
+    "document": "Business plan",
+    "service": "business-proposal",
+    "headline": "Your idea is restless. Give it somewhere to go.",
+    "supporting": "Business plans covering market, operations, people and finances.",
+    "order": 41,
+    "hidden": false
+  },
+  {
+    "document": "SWOT analysis",
+    "service": "swot-analysis",
+    "headline": "Face the truth on one page. Then move.",
+    "supporting": "SWOT analyses that turn findings into priorities and actions.",
+    "order": 42,
+    "hidden": false
+  },
+  {
+    "document": "Board paper",
+    "service": "board-paper-briefing-pack",
+    "headline": "One page. One decision. No fog.",
+    "supporting": "Board papers written so directors can weigh options and act.",
+    "order": 43,
+    "hidden": false
+  },
+  {
+    "document": "Executive summary",
+    "service": "board-paper-briefing-pack",
+    "headline": "Say it first. Say it so they cannot miss it.",
+    "supporting": "One clear summary of the issue, the evidence and the recommendation.",
+    "order": 44,
+    "hidden": false
+  },
+  {
+    "document": "Business proposal",
+    "service": "business-proposal",
+    "headline": "Solve it on paper before they sign on the line.",
+    "supporting": "Proposals setting out the problem, solution, scope and reasons to choose you.",
+    "order": 45,
+    "hidden": false
+  },
+  {
+    "document": "Grant proposal",
+    "service": "business-proposal",
+    "headline": "A cause can move hearts. A case can move funds.",
+    "supporting": "Grant proposals aligned to the funder's aims and criteria.",
+    "order": 46,
+    "hidden": false
+  },
+  {
+    "document": "Investor pitch document",
+    "service": "business-proposal",
+    "headline": "Make the numbers speak and the story stay.",
+    "supporting": "Investor documents built from your own verified information.",
+    "order": 47,
+    "hidden": false
+  },
+  {
+    "document": "Company profile",
+    "service": "executive-biography",
+    "headline": "Your organisation has a pulse. Let them hear it.",
+    "supporting": "Company profiles presenting your services, people and record.",
+    "order": 48,
+    "hidden": false
+  },
+  {
+    "document": "Capability statement",
+    "service": "business-proposal",
+    "headline": "Big claims stop here. Show what you can do.",
+    "supporting": "Capability statements for tenders, partners and procurement teams.",
+    "order": 49,
+    "hidden": false
+  },
+  {
+    "document": "Annual report narrative",
+    "service": "board-paper-briefing-pack",
+    "headline": "Twelve months. One story worth keeping.",
+    "supporting": "Leadership messages and narrative sections for annual reports.",
+    "order": 50,
+    "hidden": false
+  },
+  {
+    "document": "Policy document",
+    "service": "strategic-plan",
+    "headline": "Rules written well protect people who never read your mind.",
+    "supporting": "Policies with clear purpose, responsibilities and procedures.",
+    "order": 51,
+    "hidden": false
+  },
+  {
+    "document": "Procedures manual",
+    "service": "strategic-plan",
+    "headline": "Brilliance that cannot be repeated is only luck.",
+    "supporting": "Step-by-step manuals that new and experienced staff can follow.",
+    "order": 52,
+    "hidden": false
+  },
+  {
+    "document": "Succession plan",
+    "service": "strategic-plan",
+    "headline": "Greatness that ends with you was never finished.",
+    "supporting": "Succession plans identifying key roles, readiness and development.",
+    "order": 53,
+    "hidden": false
+  },
+  {
+    "document": "Keynote speech",
+    "service": "keynote-speech-writing",
+    "headline": "Do not just take the stage. Leave it changed.",
+    "supporting": "Speeches written in your voice for your audience and occasion.",
+    "order": 54,
+    "hidden": false
+  },
+  {
+    "document": "Professional portfolio",
+    "service": "professional-portfolio",
+    "headline": "Do not tell them you are good. Lay it on the table.",
+    "supporting": "Portfolios curating your projects, results, credentials and recognition.",
+    "order": 55,
+    "hidden": false
+  }
+],
   services: [
     {
       slug: "swot-analysis",

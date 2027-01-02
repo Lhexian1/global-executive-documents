@@ -282,6 +282,11 @@
     { collection: "timeline", title: "Scrolling record timeline", fields: [
       ["date", "Date", "text"], ["title", "Title", "text"],
       ["description", "Short description", "textarea"]] },
+    { collection: "heroTexts", title: "Hero texts (editable, orderable, hideable)", fields: [
+      ["document", "Document name", "text"], ["service", "Service slug for the request form", "text"],
+      ["headline", "Headline", "textarea"], ["supporting", "Supporting line", "textarea"],
+      ["order", "Order (0 first, then 1, 2, 3)", "text"],
+      ["hidden", "Hidden from the site", "checkbox"]] },
     { collection: "testimonials", title: "Testimonials", fields: [
       ["quote", "Quote", "textarea"], ["name", "Name or initials", "text"],
       ["role", "Role", "text"], ["permissionGiven", "Permission given", "checkbox"]] }

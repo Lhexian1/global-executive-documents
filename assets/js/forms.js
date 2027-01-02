@@ -87,6 +87,11 @@
     serviceSelect.value = wanted;
   }
   renderQuestions();
+  var docName = params.get("document");
+  if (docName) {
+    var details = el("field-details");
+    if (details && !details.value) details.value = "Document requested: " + docName + ".\n\n";
+  }
 
   function setError(fieldId, message) {
     var input = el(fieldId), err = el("err-" + fieldId);

@@ -47,18 +47,180 @@
     });
   }
 
-  /* Hero crossfade, every 6 seconds, paused for reduced motion. */
+  /* Ink transition hero. Liquid black ink with a thin red edge bleeds
+     across the scene over exactly 4 seconds, the text and photograph
+     change while the ink covers the screen, then the ink soaks away.
+     Each scene then holds for 6 seconds. Canvas mask, capped pixel
+     ratio for phones, paused when the tab is hidden or by the pause
+     button, and a still scene for reduced motion. */
   var slides = document.querySelectorAll(".hero-slide");
-  if (slides.length > 1 && !reduced) {
-    var current = 0;
-    slides[0].classList.add("active");
-    setInterval(function () {
-      slides[current].classList.remove("active");
-      current = (current + 1) % slides.length;
-      slides[current].classList.add("active");
-    }, 6000);
-  } else if (slides.length) {
-    slides[0].classList.add("active");
+  var heroPairs = (D.heroPairs || []).filter(function (p) { return !p.hidden; })
+    .sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+  var heroEl = document.querySelector(".hero");
+  function applyHeroPair(pair, slideIndex) {
+    if (!heroEl || !pair) return;
+    var h1 = heroEl.querySelector("h1"), lede = heroEl.querySelector(".lede");
+    var cta = heroEl.querySelector(".hero-actions .btn");
+    if (h1) h1.textContent = pair.headline;
+    if (lede) lede.textContent = pair.supporting;
+    if (cta) {
+      cta.href = pair.service
+        ? base + "request/?service=" + pair.service + "&document=" + encodeURIComponent(pair.document)
+        : base + "request/";
+      cta.textContent = "Request a Service";
+    }
+    slides.forEach(function (s, i) { s.classList.toggle("active", i === slideIndex % slides.length); });
+  }
+  if (heroEl && slides.length && heroPairs.length) {
+    applyHeroPair(heroPairs[0], 0);
+    if (!reduced && heroPairs.length > 1) {
+      var canvas = document.createElement("canvas");
+      canvas.className = "ink-canvas";
+      canvas.setAttribute("aria-hidden", "true");
+      heroEl.appendChild(canvas);
+      var pauseBtn = document.createElement("button");
+      pauseBtn.type = "button";
+      pauseBtn.className = "hero-pause";
+      pauseBtn.textContent = "Pause";
+      pauseBtn.setAttribute("aria-pressed", "false");
+      pauseBtn.setAttribute("aria-label", "Pause hero animation");
+      heroEl.appendChild(pauseBtn);
+      var ctx = canvas.getContext("2d");
+      var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      function sizeCanvas() {
+        W = heroEl.clientWidth; H = heroEl.clientHeight;
+        canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      sizeCanvas();
+      window.addEventListener("resize", sizeCanvas);
+      /* Irregular ink frontier: seeded noise per drop so edges feather
+         organically instead of growing as a circle. */
+      function noise(seed, angle) {
+        return 0.72 + 0.28 * Math.sin(angle * 3 + seed) * Math.cos(angle * 5 - seed * 2)
+             + 0.16 * Math.sin(angle * 9 + seed * 3);
+      }
+      function drawInk(progress, soak) {
+        ctx.clearRect(0, 0, W, H);
+        if (progress <= 0) return;
+        var drops = [
+          { x: W * 0.30, y: H * 0.42, seed: 1.7, delay: 0 },
+          { x: W * 0.68, y: H * 0.30, seed: 4.2, delay: 0.12 },
+          { x: W * 0.52, y: H * 0.74, seed: 7.9, delay: 0.24 }
+        ];
+        var maxR = Math.hypot(W, H) * 0.78;
+        drops.forEach(function (d) {
+          var p = Math.max(0, Math.min((progress - d.delay) / (1 - d.delay), 1));
+          if (p <= 0) return;
+          var ease = 1 - Math.pow(1 - p, 3);
+          var R = maxR * ease;
+          /* thin red edge first, slightly larger */
+          [ { r: R + 7, fill: "rgba(200,16,46,0.95)" },
+            { r: R, fill: "rgba(10,10,10,0.985)" } ].forEach(function (layer) {
+            ctx.beginPath();
+            var steps = 90;
+            for (var i = 0; i <= steps; i++) {
+              var a = (i / steps) * Math.PI * 2;
+              var rr = layer.r * noise(d.seed, a);
+              var x = d.x + Math.cos(a) * rr, y = d.y + Math.sin(a) * rr * 0.82;
+              if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.fillStyle = layer.fill;
+            ctx.shadowColor = "rgba(10,10,10,0.55)";
+            ctx.shadowBlur = soak ? 26 : 16;
+            ctx.fill();
+          });
+          /* satellite droplets ahead of the frontier */
+          for (var k = 0; k < 14; k++) {
+            var ang = d.seed + k * 2.399;
+            var dist = R * (1.02 + 0.10 * Math.sin(k * 7.3));
+            var rad = Math.max(1.5, 9 * p * (0.5 + 0.5 * Math.sin(k * 3.1)));
+            ctx.beginPath();
+            ctx.arc(d.x + Math.cos(ang) * dist, d.y + Math.sin(ang) * dist * 0.82, rad, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(10,10,10,0.9)";
+            ctx.shadowBlur = 8;
+            ctx.fill();
+          }
+        });
+        ctx.shadowBlur = 0;
+        if (soak > 0) {
+          /* ink soaks through: erode with soft holes */
+          ctx.globalCompositeOperation = "destination-out";
+          for (var j = 0; j < 46; j++) {
+            var hx = ((j * 197.3) % 100) / 100 * W;
+            var hy = ((j * 311.7) % 100) / 100 * H;
+            var hr = soak * Math.max(W, H) * 0.16 * (0.5 + ((j * 37) % 10) / 10);
+            var grad = ctx.createRadialGradient(hx, hy, 0, hx, hy, hr);
+            grad.addColorStop(0, "rgba(0,0,0,1)");
+            grad.addColorStop(1, "rgba(0,0,0,0)");
+            ctx.fillStyle = grad;
+            ctx.beginPath(); ctx.arc(hx, hy, hr, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.globalCompositeOperation = "source-over";
+        }
+      }
+      var scene = 0, paused = false, timer = null, raf = null;
+      function preloadNext() {
+        var img = slides[(scene + 1) % slides.length].querySelector("img");
+        if (img && img.src) { var pre = new Image(); pre.src = img.src; }
+      }
+      function schedule() {
+        clearTimeout(timer);
+        if (paused || document.hidden) return;
+        preloadNext();
+        timer = setTimeout(runTransition, 6000); /* hold each scene 6 seconds */
+      }
+      function runTransition() {
+        if (paused || document.hidden) return;
+        var next = (scene + 1) % heroPairs.length;
+        var start = null, swapped = false, DURATION = 4000; /* exactly 4 seconds */
+        function frame(ts) {
+          if (paused || document.hidden) { raf = null; schedule(); return; }
+          if (!start) start = ts;
+          var t = Math.min((ts - start) / DURATION, 1);
+          if (t < 0.5) {
+            drawInk(t / 0.5, 0);                 /* ink bleeds in, 0 to 2s */
+          } else {
+            if (!swapped) {                      /* change under full ink */
+              swapped = true; scene = next;
+              applyHeroPair(heroPairs[scene], scene);
+            }
+            drawInk(1, (t - 0.5) / 0.5);         /* ink soaks away, 2 to 4s */
+          }
+          if (t < 1) { raf = requestAnimationFrame(frame); }
+          else { ctx.clearRect(0, 0, W, H); raf = null; schedule(); }
+        }
+        raf = requestAnimationFrame(frame);
+      }
+      pauseBtn.addEventListener("click", function () {
+        paused = !paused;
+        pauseBtn.textContent = paused ? "Play" : "Pause";
+        pauseBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+        pauseBtn.setAttribute("aria-label", paused ? "Play hero animation" : "Pause hero animation");
+        if (paused) { clearTimeout(timer); if (raf) cancelAnimationFrame(raf); ctx.clearRect(0, 0, W, H); }
+        else schedule();
+      });
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) { clearTimeout(timer); if (raf) cancelAnimationFrame(raf); ctx.clearRect(0, 0, W, H); }
+        else schedule();
+      });
+      /* CMS hero texts replace defaults when entries exist */
+      if (window.GED_Firebase && window.GED_Firebase.isConfigured()) {
+        window.GED_Firebase.readCollection("heroTexts").then(function (items) {
+          var real = items.filter(function (p) { return p.headline && !p.hidden; })
+            .sort(function (a, b) { return (Number(a.order) || 0) - (Number(b.order) || 0); });
+          if (real.length) {
+            heroPairs = real.map(function (p) {
+              return { document: p.document || "", service: p.service || "",
+                       headline: p.headline, supporting: p.supporting || "" };
+            });
+            scene = 0; applyHeroPair(heroPairs[0], 0);
+          }
+        }).catch(function () {});
+      }
+      schedule();
+    }
   }
 
   /* Service highlights (home) */
@@ -228,6 +390,32 @@
       var target = document.querySelector(window.location.hash);
       if (target) setTimeout(function () { target.scrollIntoView(); }, 60);
     }
+  }
+
+
+  /* Searchable list of every hero text pair, on the Services page */
+  var heroList = el("hero-pairs-list");
+  if (heroList && D.heroPairs) {
+    var pairs = D.heroPairs.filter(function (p) { return !p.hidden && p.order > 0; })
+      .sort(function (a, b) { return a.order - b.order; });
+    function renderPairs(q) {
+      var shown = pairs.filter(function (p) {
+        return !q || (p.document + " " + p.headline + " " + p.supporting).toLowerCase().indexOf(q) !== -1;
+      });
+      heroList.innerHTML = shown.map(function (p) {
+        return '<article class="hero-pair"><p class="application-badge">' + esc(p.document) + "</p>" +
+          "<h3>" + esc(p.headline) + "</h3><p>" + esc(p.supporting) + "</p>" +
+          '<p><a class="btn btn-small" href="' + base + "request/?service=" + esc(p.service) +
+          "&document=" + encodeURIComponent(p.document) + '">Request a Service</a></p></article>';
+      }).join("") || '<p class="no-results">No documents match your search.</p>';
+      var count = el("hero-pairs-count");
+      if (count) count.textContent = shown.length + " of " + pairs.length + " documents";
+    }
+    renderPairs("");
+    var pairSearch = el("hero-pairs-search");
+    if (pairSearch) pairSearch.addEventListener("input", function () {
+      renderPairs(pairSearch.value.trim().toLowerCase());
+    });
   }
 
   /* Values (about page) */
