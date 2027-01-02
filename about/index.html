@@ -446,6 +446,36 @@ body.motion-ready.page-services .service-card.reveal.in-view{clip-path:inset(0 0
 .page-sunset .page-hero{background:linear-gradient(115deg,#9E0B1F 30%,#C8102E 62%,#FF5D73 100%)}
 body.motion-ready.page-sunset .reveal{transform:translateY(48px)}
 
+/* Living effects: these animate continuously, not only on scroll */
+.page-home .hero::before{animation:pond-live 3.6s ease-in-out infinite}
+@keyframes pond-live{0%{transform:scale(.92);opacity:.55}50%{transform:scale(1.12);opacity:1}100%{transform:scale(.92);opacity:.55}}
+.page-home .hero h1{animation:hero-rise 1.6s ease-out both}
+.page-home .hero .lede{animation:hero-rise 1.6s .25s ease-out both}
+.page-home .hero-actions{animation:hero-rise 1.6s .5s ease-out both}
+@keyframes hero-rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+.page-home .plaque{animation:plaque-float 5s ease-in-out infinite}
+.page-home .plaque:nth-child(2n){animation-delay:1.2s}
+.page-home .plaque:nth-child(3n){animation-delay:2.4s}
+@keyframes plaque-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.page-services .service-card{position:relative}
+.page-services .service-card::after{content:"";position:absolute;left:0;right:0;top:0;height:8px;
+  background:linear-gradient(90deg,#9E0B1F,#FF5D73,#FFFFFF,#FF5D73,#9E0B1F);
+  background-size:220% 100%;animation:pour-flow 3.2s linear infinite;pointer-events:none}
+@keyframes pour-flow{from{background-position:0 0}to{background-position:220% 0}}
+.page-services .service-card .service-media img{transition:transform 1.2s ease}
+.page-services .service-card:hover .service-media img{transform:scale(1.07)}
+.page-sunset .page-hero{position:relative;overflow:hidden}
+.page-sunset .page-hero::after{content:"";position:absolute;right:6%;bottom:-70px;width:190px;height:190px;
+  border-radius:50%;background:radial-gradient(circle,#FFFFFF 0%,#FFB3C1 45%,rgba(255,93,115,0) 72%);
+  animation:sun-drift 7s ease-in-out infinite;pointer-events:none}
+@keyframes sun-drift{0%,100%{transform:translateY(26px);opacity:.75}50%{transform:translateY(-16px);opacity:1}}
+.page-sunset::before{animation:sunset-breathe 9s ease-in-out infinite}
+@keyframes sunset-breathe{0%,100%{filter:saturate(1)}50%{filter:saturate(1.45)}}
+@media (prefers-reduced-motion:reduce){
+  .page-home .hero::before,.page-home .plaque,.page-services .service-card::after,
+  .page-sunset .page-hero::after,.page-sunset::before{animation:none}
+}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Global Executive Documents","url":"https://globalexecutivedocument.com/","description":"Résumés, board papers, strategy plans and executive profiles, written from the ground up.","areaServed":"Worldwide"}</script>
 </head>
