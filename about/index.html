@@ -446,13 +446,24 @@ body.motion-ready .reveal.in-view{opacity:1;transform:none}
 .hero-content{transition:opacity .7s ease}
 .hero-content.hero-fading{opacity:0}
 .hero-slide{transition:opacity 1.6s ease}
+
+.hero-content h1,.hero-content .lede,.hero-content .hero-actions{opacity:1}
+.hero-content.hero-warm h1{animation:warm-rise 1.5s cubic-bezier(.22,.61,.36,1) both}
+.hero-content.hero-warm .lede{animation:warm-rise 1.5s .22s cubic-bezier(.22,.61,.36,1) both}
+.hero-content.hero-warm .hero-actions{animation:warm-rise 1.5s .44s cubic-bezier(.22,.61,.36,1) both}
+@keyframes warm-rise{
+  from{opacity:0;transform:translateY(30px);filter:blur(10px);text-shadow:0 0 34px rgba(255,120,90,.0)}
+  55%{opacity:1;filter:blur(0);text-shadow:0 0 34px rgba(255,120,90,.42)}
+  to{opacity:1;transform:none;filter:blur(0);text-shadow:0 0 0 rgba(255,120,90,0)}
+}
+@media (prefers-reduced-motion:reduce){.hero-content.hero-warm h1,.hero-content.hero-warm .lede,.hero-content.hero-warm .hero-actions{animation:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Global Executive Documents","url":"https://globalexecutivedocument.com/","description":"Résumés, board papers, strategy plans and executive profiles, written from the ground up.","areaServed":"Worldwide"}</script>
 </head>
 <body class="page-sunset" data-base="../">
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header"><div class="header-inner">
-<a class="logo" href="../" aria-label="Global Executive Documents, home"><img src="../assets/images/logo-dark.png" alt="Global Executive Documents" width="1000" height="250"></a>
+<a class="logo" href="../" aria-label="Global Executive Documents, home"><img src="../assets/images/logo-dark.png?v=2" alt="Global Executive Documents" width="1000" height="250"></a>
 <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
 <nav class="main-nav" id="main-nav" aria-label="Main menu"><a href="../">Home</a><a href="../services/">Services</a><a href="../achievements/">Achievements</a><a href="../about/" aria-current="page">About &amp; Values</a><a href="../request/">Contact</a></nav>
 <a class="btn header-cta" href="../request/">Request a Service</a>
@@ -494,7 +505,7 @@ body.motion-ready .reveal.in-view{opacity:1;transform:none}
 <p class="prose">Choose your document and answer a few focused questions about your goal. We read every request carefully before replying with a quote.</p>
 <p><a class="btn" href="../request/">Request a Service</a></p></div></section></main>
 <footer class="site-footer"><div class="wrap"><div class="footer-grid">
-<div><img class="footer-logo" src="../assets/images/logo-dark.png" alt="Global Executive Documents" width="1000" height="250">
+<div><img class="footer-logo" src="../assets/images/logo-dark.png?v=2" alt="Global Executive Documents" width="1000" height="250">
 <p>Documents written from the ground up for every career level, from a first résumé to board papers and executive profiles.</p>
 <p data-contact-email>Email: <a href="mailto:info@globalexecutivedocument.com">info@globalexecutivedocument.com</a></p>
 <p class="hidden" data-contact-phone>Phone: <a href="#"> </a></p>
@@ -511,10 +522,10 @@ body.motion-ready .reveal.in-view{opacity:1;transform:none}
 <div class="viewer" id="sample-viewer" role="dialog" aria-modal="true" aria-label="Document viewer">
 <button type="button" class="viewer-close">Close</button>
 <figure><img src="" alt=""></figure></div>
-<script src="../assets/js/data.js?v=20270102h"></script>
-<script src="../assets/js/firebase-config.js?v=20270102h"></script>
-<script src="../assets/js/firebase-client.js?v=20270102h"></script>
-<script src="../assets/js/site.js?v=20270102h"></script>
+<script src="../assets/js/data.js?v=20270102i"></script>
+<script src="../assets/js/firebase-config.js?v=20270102i"></script>
+<script src="../assets/js/firebase-client.js?v=20270102i"></script>
+<script src="../assets/js/site.js?v=20270102i"></script>
 
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body></html>

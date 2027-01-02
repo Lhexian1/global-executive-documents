@@ -83,7 +83,12 @@
         setTimeout(function () {
           scene = (scene + 1) % heroPairs.length;
           applyHeroPair(heroPairs[scene], scene);
-          if (content) content.classList.remove("hero-fading");
+          if (content) {
+            content.classList.remove("hero-fading");
+            content.classList.remove("hero-warm");
+            void content.offsetWidth;
+            content.classList.add("hero-warm");
+          }
           schedule();
         }, 700);
       }
@@ -108,6 +113,7 @@
           }
         }).catch(function () {});
       }
+      if (content) content.classList.add("hero-warm");
       schedule();
     }
   }
