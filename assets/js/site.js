@@ -306,6 +306,8 @@
       seen.forEach(function (node) { node.classList.add("in-view"); });
     }
 
+    setTimeout(function () { seen.forEach(function (n) { n.classList.add("in-view"); }); }, 2500);
+
     if (page.indexOf("page-sunset") !== -1) {
       var ticking = false;
       function sunset() {
