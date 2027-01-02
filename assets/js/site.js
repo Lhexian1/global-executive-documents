@@ -66,7 +66,7 @@
   if (highlights && D.highlights) {
     highlights.innerHTML = D.highlights.map(function (slug, i) {
       var s = serviceBySlug(slug); if (!s) return "";
-      return '<a class="highlight-row" href="' + base + 'services/#' + s.slug + '">' +
+      return '<a class="highlight-row" href="' + base + 'services/' + s.slug + '/">' +
         '<span class="highlight-num" aria-hidden="true">' + ("0" + (i + 1)).slice(-2) + "</span>" +
         "<span><h3>" + esc(s.name) + "</h3><p>" + esc(s.who) + "</p></span>" +
         '<span class="highlight-arrow">Read more &rarr;</span></a>';
@@ -193,10 +193,10 @@
           '<div class="service-outcome"><p><strong>What it does for you:</strong> ' + esc(s.outcome) + "</p></div>" +
           "<h4>What is included</h4><ul class=\"inclusions\">" +
           s.inclusions.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul>" +
-          '<p class="application-note"><span><strong>Used to submit executive applications.</strong> ' +
-          'This document strengthens your application before the interview and improves your chance of being shortlisted.</span></p>' +
+          '<p class="application-note"><span>' + esc(s.applicationNote || "Used to submit executive applications, to strengthen your case before the interview and improve your chance of being shortlisted.") + '</span></p>' +
           '<p class="quote-note">Request a quote</p><div class="service-actions">' +
           '<a class="btn" href="' + base + "request/?service=" + s.slug + '">Request this document</a>' +
+          '<a class="btn btn-secondary" href="' + base + "services/" + s.slug + '/">View this document</a>' +
           "</div></div></article>";
       }).join("");
       return '<div class="service-category" data-category-block="' + cat.id + '"><p class="eyebrow">' +

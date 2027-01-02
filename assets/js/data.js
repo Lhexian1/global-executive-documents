@@ -8,6 +8,7 @@ window.GED_DATA = {
   services: [
     {
       slug: "swot-analysis",
+      applicationNote: "Attach it to an executive application to show a panel you have already studied the organisation, its market and its pressure points before anyone invites you in.",
       name: "SWOT Analysis",
       category: "leadership-strategy",
       who: "For leaders and organisations facing an important decision.",
@@ -26,6 +27,7 @@ window.GED_DATA = {
     },
     {
       slug: "plan-30-60-90",
+      applicationNote: "Send it with your application or bring it to the final stage to prove you can start with intent from day one.",
       name: "30-60-90 Day Plan",
       category: "leadership-strategy",
       who: "For new appointees and final-round candidates preparing to start well.",
@@ -44,6 +46,7 @@ window.GED_DATA = {
     },
     {
       slug: "executive-leadership-statement",
+      applicationNote: "Place it at the front of an executive application so decision makers meet your judgement, values and record in your own voice before they reach the detail.",
       name: "Executive Leadership Statement",
       category: "leadership-strategy",
       who: "For senior leaders who need to explain how they lead.",
@@ -62,6 +65,7 @@ window.GED_DATA = {
     },
     {
       slug: "leadership-philosophy",
+      applicationNote: "Include it in applications for roles where culture and people leadership decide the appointment.",
       name: "Leadership Philosophy",
       category: "leadership-strategy",
       who: "For directors and managers who want their principles in clear language.",
@@ -79,6 +83,7 @@ window.GED_DATA = {
     },
     {
       slug: "strategic-plan",
+      applicationNote: "Present it with an application for a chief executive, director or head of function role to demonstrate that you think in years, not weeks.",
       name: "Strategic Plan",
       category: "leadership-strategy",
       who: "For chief executives, founders and department heads setting direction.",
@@ -97,6 +102,7 @@ window.GED_DATA = {
     },
     {
       slug: "board-paper-briefing-pack",
+      applicationNote: "Use a sample of this standard in board and executive applications to show you can put a complex decision in front of directors clearly and honestly.",
       name: "Board Paper and Briefing Pack",
       category: "leadership-strategy",
       who: "For directors and executives preparing papers a board can act on.",
@@ -115,6 +121,7 @@ window.GED_DATA = {
     },
     {
       slug: "business-proposal",
+      applicationNote: "Attach it when an application asks how you would grow revenue, win work or fix a problem.",
       name: "Business Proposal",
       category: "leadership-strategy",
       who: "For consultants and firms responding to a client need.",
@@ -133,6 +140,7 @@ window.GED_DATA = {
     },
     {
       slug: "executive-biography",
+      applicationNote: "Send it with an executive application, nomination or speaker submission so the reader meets the person behind the record.",
       name: "Executive Biography",
       category: "executive-profile",
       who: "For leaders who need a biography for speaking, boards, websites or media.",
@@ -150,6 +158,7 @@ window.GED_DATA = {
     },
     {
       slug: "board-resume-director-profile",
+      applicationNote: "This is the document board appointment panels read first.",
       name: "Board Résumé and Director Profile",
       category: "executive-profile",
       who: "For directors and aspiring directors presenting governance experience.",
@@ -167,6 +176,7 @@ window.GED_DATA = {
     },
     {
       slug: "linkedin-profile-writing",
+      applicationNote: "Recruiters check your profile before they shortlist.",
       name: "LinkedIn Profile Writing",
       category: "executive-profile",
       who: "For professionals who want the right people to find and understand them.",
@@ -184,6 +194,7 @@ window.GED_DATA = {
     },
     {
       slug: "keynote-speech-writing",
+      applicationNote: "Use a strong speech or talk in applications for roles that demand presence, from chief executive to ambassador.",
       name: "Keynote and Speech Writing",
       category: "executive-profile",
       who: "For speakers who need a speech in their own voice for an occasion.",
@@ -202,6 +213,7 @@ window.GED_DATA = {
     },
     {
       slug: "professional-portfolio",
+      applicationNote: "Submit it alongside an executive application so the panel can see the work itself, the projects, results and endorsements, instead of taking your word for them.",
       name: "Professional Portfolio",
       category: "executive-profile",
       who: "For professionals who want their best work presented in one place.",
@@ -219,6 +231,7 @@ window.GED_DATA = {
     },
     {
       slug: "executive-resume",
+      applicationNote: "This is the core document of an executive application.",
       name: "Executive Résumé",
       category: "career-application",
       who: "For senior leaders applying for executive and director level roles.",
@@ -237,6 +250,7 @@ window.GED_DATA = {
     },
     {
       slug: "professional-entry-level-resume",
+      applicationNote: "A clear, confident r\u00e9sum\u00e9 gets a first application past screening and into the interview pile, whether the role is your first job or your next step up..",
       name: "Professional and Entry-Level Résumé",
       category: "career-application",
       who: "For professionals and those starting out who need a strong résumé.",
@@ -254,6 +268,7 @@ window.GED_DATA = {
     },
     {
       slug: "curriculum-vitae",
+      applicationNote: "For academic, medical, research and international applications, a complete and ordered CV is what panels expect to judge you by.",
       name: "Curriculum Vitae (CV)",
       category: "career-application",
       who: "For academics and professionals who need a full record of their work.",
@@ -271,6 +286,7 @@ window.GED_DATA = {
     },
     {
       slug: "cover-letter",
+      applicationNote: "A tailored cover letter tells the panel why you, why this role and why now, in a voice a r\u00e9sum\u00e9 cannot carry.",
       name: "Cover Letter",
       category: "career-application",
       who: "For applicants who need a letter tailored to one role and employer.",
@@ -289,6 +305,7 @@ window.GED_DATA = {
     },
     {
       slug: "supporting-statement-selection-criteria",
+      applicationNote: "Many executive and public sector applications are scored criterion by criterion.",
       name: "Supporting Statement and Selection Criteria Responses",
       category: "career-application",
       who: "For applicants answering set criteria, often in public sector recruitment.",
@@ -307,6 +324,7 @@ window.GED_DATA = {
     },
     {
       slug: "interview-preparation-brief",
+      applicationNote: "Prepared before the interview, this brief turns your record into answers, examples and questions that sound like leadership.",
       name: "Interview Preparation Brief",
       category: "interview-offer",
       who: "For candidates who want to prepare thoroughly for an interview.",
@@ -325,6 +343,7 @@ window.GED_DATA = {
     },
     {
       slug: "follow-up-thank-you-letters",
+      applicationNote: "Sent after an interview, a considered thank you letter keeps your candidacy warm while the panel decides, and it can be the detail that tips a close shortlist in your favour..",
       name: "Follow-Up and Thank-You Letters",
       category: "interview-offer",
       who: "For candidates following up after applications and interviews.",
@@ -342,6 +361,7 @@ window.GED_DATA = {
     },
     {
       slug: "offer-negotiation-resignation-letters",
+      applicationNote: "When an offer arrives, the right letter protects your salary, title and start date while keeping the relationship warm.",
       name: "Offer, Negotiation and Resignation Letters",
       category: "interview-offer",
       who: "For professionals accepting, negotiating, declining or leaving a role.",
